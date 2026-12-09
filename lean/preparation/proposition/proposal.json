@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Which additional conditions are needed for the characterization in Theorem 4.7 to remain valid when $\\omega_\\alpha(G)$ is a subgroup? The Lean target asserts that the stated assumptions suffice for the following equivalence, for every pair of nonnegative integers $a,b$.",
+      "id": "problem-scope",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (G : Type u) [Fintype G] [Group G] (α : G ≃* G),\n    Function.Involutive α →\n    ∀ H : Subgroup G,\n      (H : Set G) ≠ Set.univ →\n      (∀ h ∈ H, α h ∈ H) →\n      (∃ W : Subgroup G, ∀ g : G, g ∈ W ↔ g ∈ KhaefiSeiedaliRegular.omega α) →\n      ∀ a b : ℕ,\n        KhaefiSeiedaliRegular.isRegular α H a b ↔\n          a ≤ ((H : Set G) \\ KhaefiSeiedaliRegular.omega α).ncard ∧\n          (∀ x ∉ H, b ≤ (KhaefiSeiedaliRegular.rightCoset H x \\\n            KhaefiSeiedaliRegular.omega α).ncard) ∧\n          (a % 2 = 0 ∨ Nonempty (Set.inter (H : Set G) (KhaefiSeiedaliRegular.Omega α))) ∧\n          (b % 2 = 0 ∨ KhaefiSeiedaliRegular.isRegular α H 0 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be a finite group and $\\alpha$ an automorphism with $\\alpha^2=\\mathrm{id}$. Let $H<G$ be a proper subgroup with $\\alpha(H)=H$.",
+      "id": "ambient-hypotheses",
+      "lean_fragment": "  ∀ (G : Type u) [Fintype G] [Group G] (α : G ≃* G),\n    Function.Involutive α →\n    ∀ H : Subgroup G,\n      (H : Set G) ≠ Set.univ →\n      (∀ h ∈ H, α h ∈ H) →\n      (∃ W : Subgroup G, ∀ g : G, g ∈ W ↔ g ∈ KhaefiSeiedaliRegular.omega α) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\omega_\\alpha(G)=\\{\\alpha(g^{-1})g:g\\in G\\},\\qquad\n\\Omega_\\alpha(G)=\\{g\\in G:\\alpha(g)=g^{-1}\\}\\setminus\\omega_\\alpha(G).",
+      "id": "omega-and-omega-fixed",
+      "lean_fragment": "def KhaefiSeiedaliRegular.omega {G : Type u} [Group G] (α : G ≃* G) : Set G :=\n  Set.range (fun g : G => α (g⁻¹) * g)\n\n/-- The admissible elements satisfying `α(g) = g⁻¹`. -/\ndef KhaefiSeiedaliRegular.Omega {G : Type u} [Group G] (α : G ≃* G) : Set G :=\n  {g : G | α g = g⁻¹} \\ KhaefiSeiedaliRegular.omega α",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that $\\omega_\\alpha(G)$ is a subgroup of $G$.",
+      "id": "omega-subgroup",
+      "lean_fragment": "      (∃ W : Subgroup G, ∀ g : G, g ∈ W ↔ g ∈ KhaefiSeiedaliRegular.omega α) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S\\subseteq G$ is admissible if $S\\cap\\omega_\\alpha(G)=\\varnothing$ and $\\alpha(S)=S^{-1}$. The graph $\\mathrm{GC}(G,S,\\alpha)$ has vertex set $G$, with distinct $g,h$ adjacent exactly when $\\alpha(g^{-1})h\\in S$.",
+      "id": "admissibility-and-adjacency",
+      "lean_fragment": "  ∃ S : Set G,\n    (Disjoint S (KhaefiSeiedaliRegular.omega α) ∧\n      Set.image α S = {g : G | g⁻¹ ∈ S}) ∧\n      let Γ := SimpleGraph.fromRel (fun g h : G => α (g⁻¹) * h ∈ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every vertex of $H$ has exactly $a$ neighbors in $H$ and every vertex outside $H$ has exactly $b$ neighbors in $H$ in an $(a,b)$-regular set.",
+      "id": "regularity",
+      "lean_fragment": "      let degreeInH := fun v : G => {w : G | w ∈ H ∧ Γ.Adj v w}.ncard\n      (∀ v ∈ H, degreeInH v = a) ∧ (∀ v ∉ H, degreeInH v = b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. $a\\le |H\\setminus\\omega_\\alpha(G)|$.",
+      "id": "internal-capacity",
+      "lean_fragment": "          a ≤ ((H : Set G) \\ KhaefiSeiedaliRegular.omega α).ncard ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Definition 4.4 gives $L(H)=|H|$ when $\\omega_\\alpha(G)\\subseteq H$ and $L(H)=|H\\setminus\\omega_\\alpha(G)|$ otherwise. By Lemma 4.1, this is $\\min_{x\\notin H}|Hx\\setminus\\omega_\\alpha(G)|$, where $Hx=\\{hx:h\\in H\\}$. Lean expresses condition 2 as the bound on every exterior right coset.",
+      "id": "exterior-capacity",
+      "lean_fragment": "def KhaefiSeiedaliRegular.rightCoset {G : Type u} [Group G]\n    (H : Subgroup G) (x : G) : Set G :=\n  {y | ∃ h : G, h ∈ H ∧ h * x = y}\n\n/-- Existence of an admissible connection set making `H` an `(a,b)`-regular set. -/\ndef KhaefiSeiedaliRegular.isRegular {G : Type u} [Group G]\n    (α : G ≃* G) (H : Subgroup G) (a b : ℕ) : Prop :=\n  ∃ S : Set G,\n    (Disjoint S (KhaefiSeiedaliRegular.omega α) ∧\n      Set.image α S = {g : G | g⁻¹ ∈ S}) ∧\n      let Γ := SimpleGraph.fromRel (fun g h : G => α (g⁻¹) * h ∈ S)\n      let degreeInH := fun v : G => {w : G | w ∈ H ∧ Γ.Adj v w}.ncard\n      (∀ v ∈ H, degreeInH v = a) ∧ (∀ v ∉ H, degreeInH v = b)\n\n/-- Khaefi–Seiedali, arXiv:2611.00893v1, second closing Problem, p. 12. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type u) [Fintype G] [Group G] (α : G ≃* G),\n    Function.Involutive α →\n    ∀ H : Subgroup G,\n      (H : Set G) ≠ Set.univ →\n      (∀ h ∈ H, α h ∈ H) →\n      (∃ W : Subgroup G, ∀ g : G, g ∈ W ↔ g ∈ KhaefiSeiedaliRegular.omega α) →\n      ∀ a b : ℕ,\n        KhaefiSeiedaliRegular.isRegular α H a b ↔\n          a ≤ ((H : Set G) \\ KhaefiSeiedaliRegular.omega α).ncard ∧\n          (∀ x ∉ H, b ≤ (KhaefiSeiedaliRegular.rightCoset H x \\\n            KhaefiSeiedaliRegular.omega α).ncard) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. Either $a$ is even or $H\\cap\\Omega_\\alpha(G)\\ne\\varnothing$.",
+      "id": "internal-parity",
+      "lean_fragment": "          (a % 2 = 0 ∨ Nonempty (Set.inter (H : Set G) (KhaefiSeiedaliRegular.Omega α))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4. Either $b$ is even or $H$ is a subgroup perfect code of $(G,\\alpha)$.\n\nEvery vertex of $H$ has exactly $a$ neighbors in $H$ and every vertex outside $H$ has exactly $b$ neighbors in $H$ in an $(a,b)$-regular set. A subgroup perfect code means that $H$ is a $(0,1)$-regular set for some admissible connection set, with the same $G$ and $\\alpha$.",
+      "id": "exterior-parity-and-perfect-code",
+      "lean_fragment": "          (b % 2 = 0 ∨ KhaefiSeiedaliRegular.isRegular α H 0 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-057c49f2c5558a6c56f0e9d3ce7162acf306a47b",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full affirmative answer and translates the exterior bound into a bound on every exterior right coset. The fixed TrureTuring theorem proves the biconditional via interior orbit selections and exterior selections assembled across double-coset blocks.",
+      "credit": "Yasamin Khaefi and Fateme Sadat Seiedali pose the general question in arXiv:2611.00893v1, §4, printed p. 12. Their Theorem 4.7 proves the invariant cyclic-index-two case and their Lemma 4.5 handles the exterior condition for proper normal invariant subgroups. Section 4 credits Seiedali, Akhlaghi and Khosravi [14] with the abelian classification.",
+      "motivation": "The second closing Problem asks whether the four-part classification of possible neighbor counts in Theorem 4.7 extends once the forbidden image itself is a subgroup.",
+      "statement": "Which additional conditions are needed for the characterization in Theorem 4.7 to remain valid when $\\omega_\\alpha(G)$ is a subgroup? The Lean target asserts that the stated assumptions suffice for the following equivalence, for every pair of nonnegative integers $a,b$.\n\nThe subgroup $H$ is an $(a,b)$-regular set in $\\mathrm{GC}(G,S,\\alpha)$ for some admissible $S$ if and only if all four conditions hold.\n\n1. $a\\le |H\\setminus\\omega_\\alpha(G)|$.\n2. $b\\le L(H)$.\n3. Either $a$ is even or $H\\cap\\Omega_\\alpha(G)\\ne\\varnothing$.\n4. Either $b$ is even or $H$ is a subgroup perfect code of $(G,\\alpha)$.\n\nEvery vertex of $H$ has exactly $a$ neighbors in $H$ and every vertex outside $H$ has exactly $b$ neighbors in $H$ in an $(a,b)$-regular set. A subgroup perfect code means that $H$ is a $(0,1)$-regular set for some admissible connection set, with the same $G$ and $\\alpha$.\n\nDefinition 4.4 gives $L(H)=|H|$ when $\\omega_\\alpha(G)\\subseteq H$ and $L(H)=|H\\setminus\\omega_\\alpha(G)|$ otherwise. By Lemma 4.1, this is $\\min_{x\\notin H}|Hx\\setminus\\omega_\\alpha(G)|$, where $Hx=\\{hx:h\\in H\\}$. Lean expresses condition 2 as the bound on every exterior right coset.",
+      "title": "Khaefi–Seiedali’s problem on regular subgroups in generalized Cayley graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标将外度上界写为逐外部右陪集的容量条件。固定的 TrureTuring 定理构造内部轨道选集及外部双陪集选集，证明四项条件的充要性，从而回答第二问。",
+      "credit": "Yasamin Khaefi 和 Fateme Sadat Seiedali 在 arXiv:2611.00893v1 第 4 节印刷第 12 页提出第二问。原文定理 4.7 证明不变指数二循环子群的情形，引理 4.5 处理真正规不变子群的外度条件。第 4 节将阿贝尔群刻画归功于文献 [14] 的 Seiedali、Akhlaghi 和 Khosravi。",
+      "motivation": "论文末尾第二问询问，禁集已经是子群时，定理 4.7 刻画内部与外部邻点数的四个条件是否需要附加假设。",
+      "statement": "若 $\\omega_\\alpha(G)$ 是子群，定理 4.7 的刻画还需哪些条件才能成立？Lean 目标断言，对每一对非负整数 $a,b$，所列假设足以推出以下充要条件。\n\n存在可容许连接集 $S$，使 $H$ 在 $\\mathrm{GC}(G,S,\\alpha)$ 中是 $(a,b)$-正则集，当且仅当下列四项同时成立。\n\n1. $a\\le |H\\setminus\\omega_\\alpha(G)|$。\n2. $b\\le L(H)$。\n3. $a$ 是偶数，或 $H\\cap\\Omega_\\alpha(G)\\ne\\varnothing$。\n4. $b$ 是偶数，或 $H$ 是 $(G,\\alpha)$ 的子群完美码。\n\n$(a,b)$-正则性指 $H$ 内每个顶点在 $H$ 内恰有 $a$ 个邻点，且 $H$ 外每个顶点在 $H$ 内恰有 $b$ 个邻点。子群完美码指在同一 $G$ 和 $\\alpha$ 下，存在可容许连接集，使 $H$ 成为 $(0,1)$-正则集。\n\n定义 4.4 中，若 $\\omega_\\alpha(G)\\subseteq H$，则 $L(H)=|H|$，否则 $L(H)=|H\\setminus\\omega_\\alpha(G)|$。据引理 4.1，这等于 $\\min_{x\\notin H}|Hx\\setminus\\omega_\\alpha(G)|$，其中 $Hx=\\{hx:h\\in H\\}$。Lean 将第 2 项写成对每个外部右陪集的下界条件。",
+      "title": "Khaefi–Seiedali 关于广义凯莱图中正则子群的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-100758-BB31-KhaefiSeiedaliGeneralizedCayleyRegularSubgroups",
+  "review_scope": {
+    "boundary_cases": "α=id yields ordinary Cayley graphs and ω={1}. Proper H guarantees an exterior coset, and the trivial proper H and degree pair (0,0) are allowed. The piecewise capacity covers both containment cases for ω.",
+    "correspondence": {
+      "conclusion": "For all nonnegative a and b, there exists an admissible graph making H (a,b)-regular exactly when the two capacity bounds and the two parity alternatives hold.",
+      "correspondence": "The proof obligation is the same in the frozen manuscript and Lean. Closure under the involution is equivalent to α-invariance, and the per-coset bound is equivalent to b≤L(H) by Lemma 4.1.",
+      "definitions": "Section 1 on pp. 1–2 defines ω, Ω, generalized Cayley adjacency, regularity and perfect codes. Lemma 4.1 and Definition 4.4 give the exterior capacity.",
+      "hypotheses": "The finite group G has an automorphism α with α²=id, the carrier of H is a proper α-invariant subgroup, and the twisted image ω is a subgroup of G.",
+      "reviewer": "site-review-XXftdaLygizbZLaNnlw_h0UEO_TW-z0_0hZeGxGcgZg",
+      "scope": "This is the second closing Problem’s affirmative assertion with no further assumptions. The first closing Problem quantifies over all involutions on a group and has its own problem record.",
+      "source_statement": "ArXiv:2611.00893v1 §4, printed p. 12, second unnumbered Problem after Corollary 4.8, asks when Theorem 4.7 remains valid if ω is a subgroup."
+    },
+    "dependencies": "The paper’s §1, Lemmas 4.1 and 4.2, Definition 4.4 and Theorem 4.7 identify the obligations. The target defines a Mathlib SimpleGraph, uses Set.ncard for counts and uses explicit right cosets.",
+    "domains": "Finite groups in the carrier universe, involutive multiplicative automorphisms, proper α-invariant subgroups and pairs of natural-number degrees. Both connection-set witnesses range over subsets of the ambient group.",
+    "nonvacuity": "Use identity α and trivial H in the cyclic group of order two. The singleton connection consisting of the nonidentity element witnesses (0,1)-regularity and the corresponding odd exterior condition.",
+    "preparer": "site-publication-057c49f2c5558a6c56f0e9d3ce7162acf306a47b",
+    "reviewer": "site-review-XXftdaLygizbZLaNnlw_h0UEO_TW-z0_0hZeGxGcgZg",
+    "source_sha256": "45be228c0bae7c241a126dac4fcba7c0c147370dea7e674aa28b6acdbf7cb044",
+    "target_digest": "9a9ef0b759917a6aa2c49af8adc3a84ab74dda6049d51440cdfad46d7b634846"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yasamin Khaefi",
+      "Fateme Sadat Seiedali"
+    ],
+    "locator": "arXiv:2611.00893v1, §4, p. 12, second unnumbered Problem after Corollary 4.8, beginning “If ωα(G) is a subgroup of G”.",
+    "path": "README.md",
+    "prior_credit": "Khaefi and Seiedali pose the extension question on p. 12. Their Theorem 4.7 establishes the criterion when α preserves a cyclic subgroup of index two. Lemma 4.5 gives the exterior-degree criterion for proper normal α-invariant subgroups. Section 4 credits Seiedali, Akhlaghi and Khosravi [14] with the abelian classification. The fixed TrureTuring formalization proves the full extension.",
+    "revision": "057c49f2c5558a6c56f0e9d3ce7162acf306a47b",
+    "sha256": "45be228c0bae7c241a126dac4fcba7c0c147370dea7e674aa28b6acdbf7cb044"
+  },
+  "source_digest": "45be228c0bae7c241a126dac4fcba7c0c147370dea7e674aa28b6acdbf7cb044",
+  "sources": {
+    "README.md": {
+      "sha256": "45be228c0bae7c241a126dac4fcba7c0c147370dea7e674aa28b6acdbf7cb044"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Basic\nimport Mathlib.Algebra.Group.Subgroup.Basic\nimport Mathlib.Data.Set.Card\n\nuniverse u\n\n/-- The forbidden set `ω_α(G)` from the paper. -/\ndef KhaefiSeiedaliRegular.omega {G : Type u} [Group G] (α : G ≃* G) : Set G :=\n  Set.range (fun g : G => α (g⁻¹) * g)\n\n/-- The admissible elements satisfying `α(g) = g⁻¹`. -/\ndef KhaefiSeiedaliRegular.Omega {G : Type u} [Group G] (α : G ≃* G) : Set G :=\n  {g : G | α g = g⁻¹} \\ KhaefiSeiedaliRegular.omega α\n\n/-- The right coset `Hx`. -/\ndef KhaefiSeiedaliRegular.rightCoset {G : Type u} [Group G]\n    (H : Subgroup G) (x : G) : Set G :=\n  {y | ∃ h : G, h ∈ H ∧ h * x = y}\n\n/-- Existence of an admissible connection set making `H` an `(a,b)`-regular set. -/\ndef KhaefiSeiedaliRegular.isRegular {G : Type u} [Group G]\n    (α : G ≃* G) (H : Subgroup G) (a b : ℕ) : Prop :=\n  ∃ S : Set G,\n    (Disjoint S (KhaefiSeiedaliRegular.omega α) ∧\n      Set.image α S = {g : G | g⁻¹ ∈ S}) ∧\n      let Γ := SimpleGraph.fromRel (fun g h : G => α (g⁻¹) * h ∈ S)\n      let degreeInH := fun v : G => {w : G | w ∈ H ∧ Γ.Adj v w}.ncard\n      (∀ v ∈ H, degreeInH v = a) ∧ (∀ v ∉ H, degreeInH v = b)\n\n/-- Khaefi–Seiedali, arXiv:2611.00893v1, second closing Problem, p. 12. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type u) [Fintype G] [Group G] (α : G ≃* G),\n    Function.Involutive α →\n    ∀ H : Subgroup G,\n      (H : Set G) ≠ Set.univ →\n      (∀ h ∈ H, α h ∈ H) →\n      (∃ W : Subgroup G, ∀ g : G, g ∈ W ↔ g ∈ KhaefiSeiedaliRegular.omega α) →\n      ∀ a b : ℕ,\n        KhaefiSeiedaliRegular.isRegular α H a b ↔\n          a ≤ ((H : Set G) \\ KhaefiSeiedaliRegular.omega α).ncard ∧\n          (∀ x ∉ H, b ≤ (KhaefiSeiedaliRegular.rightCoset H x \\\n            KhaefiSeiedaliRegular.omega α).ncard) ∧\n          (a % 2 = 0 ∨ Nonempty (Set.inter (H : Set G) (KhaefiSeiedaliRegular.Omega α))) ∧\n          (b % 2 = 0 ∨ KhaefiSeiedaliRegular.isRegular α H 0 1)\n",
+    "state": "preparing",
+    "target_digest": "9a9ef0b759917a6aa2c49af8adc3a84ab74dda6049d51440cdfad46d7b634846"
+  },
+  "target_id": "proposition"
+}
