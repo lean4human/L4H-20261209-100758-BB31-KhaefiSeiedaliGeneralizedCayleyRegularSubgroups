@@ -24,6 +24,30 @@
           "value": "这一刻画给出真不变子群所有可能的内部与外部邻点数，并用子群完美码判定外部邻点数何时可以为奇数。"
         }
       },
+      "review": {
+        "boundary_cases": "α=id yields ordinary Cayley graphs and ω={1}. Proper H guarantees an exterior coset, and the trivial proper H and degree pair (0,0) are allowed. The piecewise capacity covers both containment cases for ω.",
+        "correspondence": {
+          "conclusion": "For all nonnegative a and b, there exists an admissible graph making H (a,b)-regular exactly when the two capacity bounds and the two parity alternatives hold.",
+          "correspondence": "The proof obligation is the same in the frozen manuscript and Lean. Closure under the involution is equivalent to α-invariance, and the per-coset bound is equivalent to b≤L(H) by Lemma 4.1.",
+          "definitions": "Section 1 on pp. 1–2 defines ω, Ω, generalized Cayley adjacency, regularity and perfect codes. Lemma 4.1 and Definition 4.4 give the exterior capacity.",
+          "hypotheses": "The finite group G has an automorphism α with α²=id, the carrier of H is a proper α-invariant subgroup, and the twisted image ω is a subgroup of G.",
+          "reviewer": "site-review-XXftdaLygizbZLaNnlw_h0UEO_TW-z0_0hZeGxGcgZg",
+          "scope": "This is the second closing Problem’s affirmative assertion with no further assumptions. The first closing Problem quantifies over all involutions on a group and has its own problem record.",
+          "source_statement": "ArXiv:2611.00893v1 §4, printed p. 12, second unnumbered Problem after Corollary 4.8, asks when Theorem 4.7 remains valid if ω is a subgroup."
+        },
+        "dependencies": "The paper’s §1, Lemmas 4.1 and 4.2, Definition 4.4 and Theorem 4.7 identify the obligations. The target defines a Mathlib SimpleGraph, uses Set.ncard for counts and uses explicit right cosets.",
+        "domains": "Finite groups in the carrier universe, involutive multiplicative automorphisms, proper α-invariant subgroups and pairs of natural-number degrees. Both connection-set witnesses range over subsets of the ambient group.",
+        "evidence": {
+          "audit_sha256": "2496381931eee91ac9f27d2d394d2785980c0ae93f917e526dba06a43495b3f1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4e2b77d133983ad30c028531a522eb6a3ee66599f091e9ac38111f7349cd0bb4"
+        },
+        "nonvacuity": "Use identity α and trivial H in the cyclic group of order two. The singleton connection consisting of the nonidentity element witnesses (0,1)-regularity and the corresponding odd exterior condition.",
+        "preparer": "site-publication-057c49f2c5558a6c56f0e9d3ce7162acf306a47b",
+        "reviewer": "site-review-XXftdaLygizbZLaNnlw_h0UEO_TW-z0_0hZeGxGcgZg",
+        "source_sha256": "45be228c0bae7c241a126dac4fcba7c0c147370dea7e674aa28b6acdbf7cb044",
+        "target_digest": "9a9ef0b759917a6aa2c49af8adc3a84ab74dda6049d51440cdfad46d7b634846"
+      },
       "source": {
         "authors": [
           "Yasamin Khaefi",
@@ -35,7 +59,7 @@
         "revision": "057c49f2c5558a6c56f0e9d3ce7162acf306a47b",
         "sha256": "45be228c0bae7c241a126dac4fcba7c0c147370dea7e674aa28b6acdbf7cb044"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9a9ef0b759917a6aa2c49af8adc3a84ab74dda6049d51440cdfad46d7b634846"
     }
   }
