@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-100758-BB31-KhaefiSeiedaliGeneralizedCayleyRegularSubgroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Which additional conditions are needed for the characterization in Theorem 4.7 to remain valid when $\\omega_\\alpha(G)$ is a subgroup? The Lean target asserts that the stated assumptions suffice for the following equivalence, for every pair of nonnegative integers $a,b$.\n\nThe subgroup $H$ is an $(a,b)$-regular set in $\\mathrm{GC}(G,S,\\alpha)$ for some admissible $S$ if and only if all four conditions hold.\n\n1. $a\\le |H\\setminus\\omega_\\alpha(G)|$.\n2. $b\\le L(H)$.\n3. Either $a$ is even or $H\\cap\\Omega_\\alpha(G)\\ne\\varnothing$.\n4. Either $b$ is even or $H$ is a subgroup perfect code of $(G,\\alpha)$.\n\nEvery vertex of $H$ has exactly $a$ neighbors in $H$ and every vertex outside $H$ has exactly $b$ neighbors in $H$ in an $(a,b)$-regular set. A subgroup perfect code means that $H$ is a $(0,1)$-regular set for some admissible connection set, with the same $G$ and $\\alpha$.\n\nDefinition 4.4 gives $L(H)=|H|$ when $\\omega_\\alpha(G)\\subseteq H$ and $L(H)=|H\\setminus\\omega_\\alpha(G)|$ otherwise. By Lemma 4.1, this is $\\min_{x\\notin H}|Hx\\setminus\\omega_\\alpha(G)|$, where $Hx=\\{hx:h\\in H\\}$. Lean expresses condition 2 as the bound on every exterior right coset.",
+          "title": "Khaefi–Seiedali’s problem on regular subgroups in generalized Cayley graphs",
+          "value": "The criterion determines every possible pair of internal and external neighbor counts for a proper invariant subgroup and identifies the perfect-code obstruction to odd external counts."
+        },
+        "zh": {
+          "statement": "若 $\\omega_\\alpha(G)$ 是子群，定理 4.7 的刻画还需哪些条件才能成立？Lean 目标断言，对每一对非负整数 $a,b$，所列假设足以推出以下充要条件。\n\n存在可容许连接集 $S$，使 $H$ 在 $\\mathrm{GC}(G,S,\\alpha)$ 中是 $(a,b)$-正则集，当且仅当下列四项同时成立。\n\n1. $a\\le |H\\setminus\\omega_\\alpha(G)|$。\n2. $b\\le L(H)$。\n3. $a$ 是偶数，或 $H\\cap\\Omega_\\alpha(G)\\ne\\varnothing$。\n4. $b$ 是偶数，或 $H$ 是 $(G,\\alpha)$ 的子群完美码。\n\n$(a,b)$-正则性指 $H$ 内每个顶点在 $H$ 内恰有 $a$ 个邻点，且 $H$ 外每个顶点在 $H$ 内恰有 $b$ 个邻点。子群完美码指在同一 $G$ 和 $\\alpha$ 下，存在可容许连接集，使 $H$ 成为 $(0,1)$-正则集。\n\n定义 4.4 中，若 $\\omega_\\alpha(G)\\subseteq H$，则 $L(H)=|H|$，否则 $L(H)=|H\\setminus\\omega_\\alpha(G)|$。据引理 4.1，这等于 $\\min_{x\\notin H}|Hx\\setminus\\omega_\\alpha(G)|$，其中 $Hx=\\{hx:h\\in H\\}$。Lean 将第 2 项写成对每个外部右陪集的下界条件。",
+          "title": "Khaefi–Seiedali 关于广义凯莱图中正则子群的问题",
+          "value": "这一刻画给出真不变子群所有可能的内部与外部邻点数，并用子群完美码判定外部邻点数何时可以为奇数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yasamin Khaefi",
+          "Fateme Sadat Seiedali"
+        ],
+        "locator": "arXiv:2611.00893v1, §4, p. 12, second unnumbered Problem after Corollary 4.8, beginning “If ωα(G) is a subgroup of G”.",
+        "path": "README.md",
+        "prior_credit": "Khaefi and Seiedali pose the extension question on p. 12. Their Theorem 4.7 establishes the criterion when α preserves a cyclic subgroup of index two. Lemma 4.5 gives the exterior-degree criterion for proper normal α-invariant subgroups. Section 4 credits Seiedali, Akhlaghi and Khosravi [14] with the abelian classification. The fixed TrureTuring formalization proves the full extension.",
+        "revision": "057c49f2c5558a6c56f0e9d3ce7162acf306a47b",
+        "sha256": "45be228c0bae7c241a126dac4fcba7c0c147370dea7e674aa28b6acdbf7cb044"
+      },
+      "state": "preparing",
+      "target_digest": "9a9ef0b759917a6aa2c49af8adc3a84ab74dda6049d51440cdfad46d7b634846"
+    }
+  }
 }
